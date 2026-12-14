@@ -22,10 +22,14 @@ export async function apiGet(url) {
   const result = await response.json()
 
   if (!response.ok || result.success === false) {
-    throw new Error(result.message)
+    let message = result.message
+    if (result.errors && Object.values(result.errors).length > 0) {
+      message = Object.values(result.errors).join(' / ')
+    }
+    throw new Error(message)
   }
 
-  return result.data
+  return result
 }
 
 export async function apiPost(url, data) {
@@ -37,8 +41,12 @@ export async function apiPost(url, data) {
   const result = await response.json()
 
   if (!response.ok || result.success === false) {
-    throw new Error(result.message)
+    let message = result.message
+    if (result.errors && Object.values(result.errors).length > 0) {
+      message = Object.values(result.errors).join(' / ')
+    }
+    throw new Error(message)
   }
 
-  return result.data
+  return result
 }

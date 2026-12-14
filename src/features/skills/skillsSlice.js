@@ -3,7 +3,8 @@ import { apiGet, apiPost } from '../../services/api'
 
 export const fetchSkills = createAsyncThunk('skills/fetchAll', async (_, { rejectWithValue }) => {
   try {
-    return await apiGet('/skills/index.php')
+    const result = await apiGet('/skills/index.php')
+    return result.skills
   } catch (error) {
     return rejectWithValue(error.message)
   }
@@ -11,7 +12,8 @@ export const fetchSkills = createAsyncThunk('skills/fetchAll', async (_, { rejec
 
 export const fetchMySkills = createAsyncThunk('skills/fetchMine', async (userId, { rejectWithValue }) => {
   try {
-    return await apiGet(`/skills/index.php?user_id=${userId}`)
+    const result = await apiGet(`/skills/index.php?user_id=${userId}`)
+    return result.skills
   } catch (error) {
     return rejectWithValue(error.message)
   }

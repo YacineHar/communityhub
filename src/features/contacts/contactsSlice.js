@@ -3,7 +3,8 @@ import { apiGet, apiPost } from '../../services/api'
 
 export const fetchContacts = createAsyncThunk('contacts/fetchAll', async (_, { rejectWithValue }) => {
   try {
-    return await apiGet('/contacts/index.php')
+    const result = await apiGet('/contacts/index.php')
+    return result.contacts
   } catch (error) {
     return rejectWithValue(error.message)
   }

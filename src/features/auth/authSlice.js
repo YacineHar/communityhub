@@ -19,7 +19,8 @@ export const loginUser = createAsyncThunk('auth/login', async (data, { rejectWit
 
 export const fetchMe = createAsyncThunk('auth/me', async (_, { rejectWithValue }) => {
   try {
-    return await apiGet('/users/me.php')
+    const result = await apiGet('/users/me.php')
+    return result.user
   } catch (error) {
     return rejectWithValue(error.message)
   }

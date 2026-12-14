@@ -3,7 +3,8 @@ import { apiGet, apiPost } from '../../services/api'
 
 export const fetchReceivedMessages = createAsyncThunk('messages/fetchReceived', async (_, { rejectWithValue }) => {
   try {
-    return await apiGet('/messages/index.php')
+    const result = await apiGet('/messages/index.php')
+    return result.messages
   } catch (error) {
     return rejectWithValue(error.message)
   }
@@ -11,7 +12,8 @@ export const fetchReceivedMessages = createAsyncThunk('messages/fetchReceived', 
 
 export const fetchSentMessages = createAsyncThunk('messages/fetchSent', async (_, { rejectWithValue }) => {
   try {
-    return await apiGet('/messages/index.php?type=sent')
+    const result = await apiGet('/messages/index.php?type=sent')
+    return result.messages
   } catch (error) {
     return rejectWithValue(error.message)
   }

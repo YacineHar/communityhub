@@ -14,7 +14,8 @@ export const goPremium = createAsyncThunk('payments/premium', async (data, { dis
 
 export const fetchPayments = createAsyncThunk('payments/fetchAll', async (_, { rejectWithValue }) => {
   try {
-    return await apiGet('/payments/index.php')
+    const result = await apiGet('/payments/index.php')
+    return result.payments
   } catch (error) {
     return rejectWithValue(error.message)
   }
