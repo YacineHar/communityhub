@@ -1,0 +1,44 @@
+const API_URL = import.meta.env.VITE_API_URL
+const PROJECT_KEY = import.meta.env.VITE_PROJECT_KEY
+
+function getHeaders() {
+  const headers = {
+    'Content-Type': 'application/json',
+    'X-Project-Key': PROJECT_KEY
+  }
+
+  const token = localStorage.getItem('token')
+  if (token) {
+    headers['X-Auth-Token'] = token
+  }
+
+  return headers
+}
+
+export async function apiGet(url) {
+  const response = await fetch(API_URL + url, {
+    headers: getHeaders()
+  })
+  const result = await response.json()
+
+  if (!response.ok || result.success === false) {
+    throw new Error(result.message)
+  }
+
+  return result.data
+}
+
+export async function apiPost(url, data) {
+  const response = await fetch(API_URL + url, {
+    method: 'POST',
+    headers: getHeaders(),
+    body: JSON.stringify(data)
+  })
+  const result = await response.json()
+
+  if (!response.ok || result.success === false) {
+    throw new Error(result.message)
+  }
+
+  return result.data
+}
