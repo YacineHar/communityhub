@@ -5,6 +5,9 @@ import paymentsReducer from '../features/payments/paymentsSlice'
 import skillsReducer from '../features/skills/skillsSlice'
 import contactsReducer from '../features/contacts/contactsSlice'
 import messagesReducer from '../features/messages/messagesSlice'
+import eventsReducer from '../features/events/eventsSlice'
+import categoriesReducer from '../features/categories/categoriesSlice'
+import moderationReducer from '../features/moderation/moderationSlice'
 
 export const store = configureStore({
   reducer: {
@@ -13,6 +16,9 @@ export const store = configureStore({
     payments: paymentsReducer,
     skills: skillsReducer,
     contacts: contactsReducer,
-    messages: messagesReducer
+    messages: messagesReducer,
+    events: eventsReducer,
+    categories: categoriesReducer,
+    moderation: moderationReducer
   }
 })

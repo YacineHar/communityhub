@@ -27,12 +27,18 @@ const paymentsSlice = createSlice({
     list: [],
     loading: false,
     error: null,
-    success: false
+    success: false,
+    payoutDate: localStorage.getItem('payoutDate')
   },
   reducers: {
     resetPayment: (state) => {
       state.error = null
       state.success = false
+    },
+    requestPayout: (state) => {
+      const date = new Date().toLocaleDateString('fr-FR')
+      state.payoutDate = date
+      localStorage.setItem('payoutDate', date)
     }
   },
   extraReducers: (builder) => {
@@ -56,6 +62,6 @@ const paymentsSlice = createSlice({
   }
 })
 
-export const { resetPayment } = paymentsSlice.actions
+export const { resetPayment, requestPayout } = paymentsSlice.actions
 
 export default paymentsSlice.reducer

@@ -24,6 +24,7 @@ export default function MainNavbar() {
         <Navbar.Collapse id='menu'>
           <Nav className='me-auto'>
             <Nav.Link as={NavLink} to='/' end>Accueil</Nav.Link>
+            <Nav.Link as={NavLink} to='/events'>Événements</Nav.Link>
             <Nav.Link as={NavLink} to='/skills'>Compétences</Nav.Link>
             <Nav.Link as={NavLink} to='/contact'>Contact</Nav.Link>
           </Nav>
@@ -40,6 +41,9 @@ export default function MainNavbar() {
                 <Nav.Link as={NavLink} to='/contacts'>Mes contacts</Nav.Link>
                 <Nav.Link as={NavLink} to='/messages'>Mes messages</Nav.Link>
               </>
+            )}
+            {token && user && Number(user.user_status_id) === 3 && (
+              <Nav.Link as={NavLink} to='/admin'>Administration</Nav.Link>
             )}
             {token && (
               <>
