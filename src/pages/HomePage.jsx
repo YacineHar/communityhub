@@ -1,4 +1,4 @@
-import { Row, Col, Button, Card } from 'react-bootstrap'
+import { Row, Col, Button } from 'react-bootstrap'
 import { Link } from 'react-router-dom'
 import { useSelector } from 'react-redux'
 
@@ -7,48 +7,47 @@ export default function HomePage() {
 
   return (
     <>
-      <div className='p-5 mb-5 bg-body-tertiary rounded-3 text-center'>
-        <h1>Bienvenue sur CommunityHub</h1>
-        <p className='lead'>
-          La plateforme communautaire pour créer des événements, proposer vos compétences,
-          échanger des messages et développer votre réseau.
+      <section className='hero'>
+        <h1>Votre communauté.<br />Vos événements.</h1>
+        <p>
+          Créez des événements, proposez vos compétences et développez votre réseau
+          avec les membres de CommunityHub.
         </p>
         {token ? (
-          <Button as={Link} to='/dashboard' variant='primary'>Aller sur mon dashboard</Button>
+          <Button as={Link} to='/dashboard' variant='primary' size='lg'>Mon dashboard</Button>
         ) : (
           <>
-            <Button as={Link} to='/register' variant='primary' className='me-2'>Créer un compte</Button>
-            <Button as={Link} to='/login' variant='outline-primary'>Se connecter</Button>
+            <Button as={Link} to='/register' variant='primary' size='lg' className='me-2'>Commencer</Button>
+            <Button as={Link} to='/events' variant='outline-primary' size='lg'>Voir les événements</Button>
           </>
         )}
-      </div>
+      </section>
 
-      <Row>
-        <Col md={4} className='mb-4'>
-          <Card className='h-100'>
-            <Card.Body>
-              <Card.Title>Proposez vos compétences</Card.Title>
-              <Card.Text>Les membres premium peuvent mettre en avant leurs compétences avec un prix journalier.</Card.Text>
-            </Card.Body>
-          </Card>
-        </Col>
-        <Col md={4} className='mb-4'>
-          <Card className='h-100'>
-            <Card.Body>
-              <Card.Title>Développez votre réseau</Card.Title>
-              <Card.Text>Ajoutez d'autres membres à vos contacts et échangez des messages avec eux.</Card.Text>
-            </Card.Body>
-          </Card>
-        </Col>
-        <Col md={4} className='mb-4'>
-          <Card className='h-100'>
-            <Card.Body>
-              <Card.Title>Participez aux événements</Card.Title>
-              <Card.Text>Découvrez les événements de la communauté, en présentiel ou à distance.</Card.Text>
-            </Card.Body>
-          </Card>
-        </Col>
-      </Row>
+      <section className='section-grise mb-5'>
+        <Row className='text-center'>
+          <Col md={4} className='feature mb-4 mb-md-0'>
+            <h3>Événements</h3>
+            <p>Participez à des rencontres en présentiel ou à distance, gratuites ou payantes.</p>
+            <Link to='/events'>Découvrir</Link>
+          </Col>
+          <Col md={4} className='feature mb-4 mb-md-0'>
+            <h3>Compétences</h3>
+            <p>Mettez en avant ce que vous savez faire et trouvez les bons profils.</p>
+            <Link to='/skills'>Explorer</Link>
+          </Col>
+          <Col md={4} className='feature'>
+            <h3>Réseau</h3>
+            <p>Ajoutez des membres à vos contacts et échangez avec eux par message.</p>
+            <Link to={token ? '/contacts' : '/register'}>Rejoindre</Link>
+          </Col>
+        </Row>
+      </section>
+
+      <section className='text-center py-5'>
+        <h2 className='mb-3'>Passez premium.</h2>
+        <p className='text-muted fs-5 mb-4'>Créez vos événements et accédez à toutes les fonctionnalités pour 19,99 €.</p>
+        <Button as={Link} to={token ? '/premium' : '/register'} variant='primary'>En savoir plus</Button>
+      </section>
     </>
   )
 }

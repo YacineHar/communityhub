@@ -17,7 +17,7 @@ export default function MainNavbar() {
   }
 
   return (
-    <Navbar bg='dark' variant='dark' expand='lg'>
+    <Navbar expand='lg' sticky='top' className='navbar-custom'>
       <Container>
         <Navbar.Brand as={Link} to='/'>CommunityHub</Navbar.Brand>
         <Navbar.Toggle aria-controls='menu' />

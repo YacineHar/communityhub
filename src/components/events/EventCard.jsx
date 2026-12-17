@@ -8,7 +8,7 @@ export default function EventCard({ event }) {
         {event.image ? (
           <Card.Img variant='top' src={event.image} alt={event.name} style={{ height: '180px', objectFit: 'cover' }} />
         ) : (
-          <div className='bg-secondary text-white d-flex align-items-center justify-content-center' style={{ height: '180px' }}>
+          <div className='bg-body-secondary text-muted d-flex align-items-center justify-content-center' style={{ height: '180px' }}>
             {event.name}
           </div>
         )}

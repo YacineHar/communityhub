@@ -76,7 +76,7 @@ export default function PremiumPage() {
             <Alert variant='info'>Votre compte sera passé premium à la réception du chèque.</Alert>
           )}
 
-          <Button type='submit' variant='warning' disabled={loading}>
+          <Button type='submit' variant='primary' disabled={loading}>
             {loading ? 'Paiement...' : `Payer ${PRIX} €`}
           </Button>
         </Form>

@@ -6,11 +6,14 @@ export default function AppLayout() {
   return (
     <div className='d-flex flex-column min-vh-100'>
       <MainNavbar />
-      <Container as='main' className='py-4 flex-grow-1'>
+      <Container as='main' className='py-5 flex-grow-1'>
         <Outlet />
       </Container>
-      <footer className='bg-dark text-white text-center py-3'>
-        CommunityHub - 2026
+      <footer className='footer py-4'>
+        <Container className='d-flex flex-column flex-md-row justify-content-between'>
+          <span>CommunityHub - 2026</span>
+          <span>Créer, partager et se rencontrer.</span>
+        </Container>
       </footer>
     </div>
   )

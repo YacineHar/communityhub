@@ -73,7 +73,7 @@ export default function EventDetailsPage() {
           {event.image ? (
             <img src={event.image} alt={event.name} className='img-fluid rounded' />
           ) : (
-            <div className='bg-secondary text-white rounded d-flex align-items-center justify-content-center' style={{ height: '300px' }}>
+            <div className='bg-body-secondary text-muted rounded d-flex align-items-center justify-content-center' style={{ height: '300px' }}>
               {event.name}
             </div>
           )}

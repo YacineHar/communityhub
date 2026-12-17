@@ -118,14 +118,14 @@ export default function DashboardPage() {
 
         <Col lg={8}>
           {!isPremium && (
-            <Card className='mb-4 border-warning'>
+            <Card className='mb-4'>
               <Card.Body>
                 <Card.Title>Passez premium</Card.Title>
                 <Card.Text>
                   Avec le compte premium, vous pouvez proposer vos compétences, ajouter des contacts
                   et échanger des messages avec les autres membres.
                 </Card.Text>
-                <Button as={Link} to='/premium' variant='warning'>Devenir premium</Button>
+                <Button as={Link} to='/premium' variant='primary'>Devenir premium</Button>
               </Card.Body>
             </Card>
           )}
